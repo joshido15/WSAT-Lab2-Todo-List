@@ -1,0 +1,215 @@
+:root {
+    color-scheme: light;
+    --ink: #202b3c;
+    --muted: #7b8798;
+    --accent: #4969db;
+    --accent-dark: #3452bd;
+    --surface: #ffffff;
+    --background: #f2f5fb;
+    --line: #e9edf4;
+    --hover: #f0f4ff;
+    --success: #2f936f;
+    --danger: #c84e5b;
+    font-family: "DM Sans", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 12% 12%, rgba(116, 145, 238, 0.14), transparent 28rem),
+        radial-gradient(circle at 90% 85%, rgba(119, 188, 177, 0.13), transparent 26rem),
+        var(--background);
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+.page-shell {
+    display: grid;
+    min-height: 100vh;
+    place-content: center;
+    padding: 48px 20px 28px;
+}
+
+.todo-card {
+    width: min(100%, 590px);
+    padding: 42px 44px 26px;
+    border: 1px solid rgba(227, 233, 244, 0.9);
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow: 0 24px 70px rgba(36, 55, 95, 0.10);
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--accent);
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.eyebrow-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #6f8cf0;
+    box-shadow: 0 0 0 4px #edf1ff;
+}
+
+h1, h2, p { margin-top: 0; }
+h1 {
+    margin: 17px 0 5px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(2rem, 7vw, 2.65rem);
+    letter-spacing: -0.055em;
+    line-height: 1.1;
+}
+.title-period { color: var(--accent); }
+.subtitle { margin-bottom: 29px; color: var(--muted); font-size: 0.96rem; }
+
+.task-form { display: flex; gap: 10px; }
+.task-form input {
+    flex: 1;
+    min-width: 0;
+    height: 49px;
+    padding: 0 15px;
+    border: 1px solid #e1e6ef;
+    border-radius: 10px;
+    outline: none;
+    color: var(--ink);
+    background: #fbfcff;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.task-form input::placeholder { color: #a2acba; }
+.task-form input:focus {
+    border-color: #8da2f0;
+    box-shadow: 0 0 0 4px rgba(73, 105, 219, 0.12);
+}
+.add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 126px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 10px;
+    color: white;
+    background: var(--accent);
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: background 160ms ease, transform 160ms ease;
+}
+.add-button:hover { background: var(--accent-dark); transform: translateY(-1px); }
+.add-button:active { transform: translateY(0); }
+.add-button span { font-size: 1.2rem; line-height: 1; }
+.input-hint { margin: 9px 0 29px; color: #9aa4b2; font-size: 0.76rem; }
+
+.list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+}
+.list-heading h2 { margin: 0; font-family: "Space Grotesk", sans-serif; font-size: 1rem; }
+.task-count {
+    padding: 5px 9px;
+    border-radius: 20px;
+    color: #687891;
+    background: #f2f5fa;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+.task-list { display: grid; gap: 9px; min-height: 150px; margin: 0; padding: 14px 0 4px; list-style: none; }
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 60px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: white;
+    transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+.task-item:hover { border-color: #d8e1ff; background: var(--hover); transform: translateY(-1px); }
+.task-check {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+.task-text { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 0.9rem; }
+.task-item.completed .task-text { color: #a1aab7; text-decoration: line-through; }
+.task-actions { display: flex; flex: 0 0 auto; gap: 6px; }
+.action-button {
+    min-height: 31px;
+    padding: 0 9px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    font-size: 0.76rem;
+    font-weight: 700;
+    transition: background 150ms ease, border-color 150ms ease;
+}
+.edit-button { color: var(--accent); }
+.edit-button:hover { border-color: #dce4ff; background: #e7edff; }
+.delete-button { color: var(--danger); }
+.delete-button:hover { border-color: #f3d8dc; background: #fff0f2; }
+.edit-input {
+    flex: 1;
+    min-width: 0;
+    height: 36px;
+    padding: 0 9px;
+    border: 1px solid #9badf0;
+    border-radius: 7px;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(73, 105, 219, 0.10);
+}
+.empty-state {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 5px;
+    min-height: 150px;
+    color: #98a3b3;
+    text-align: center;
+    font-size: 0.8rem;
+}
+.empty-state strong { margin-top: 4px; color: #58667b; font-size: 0.9rem; }
+.empty-icon { color: #8298e8; font-size: 1.6rem; }
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 13px;
+    padding-top: 17px;
+    border-top: 1px solid var(--line);
+    color: #9aa4b2;
+    font-size: 0.75rem;
+}
+.footer-mark { margin-right: 4px; color: #7a92e8; font-size: 0.65rem; }
+.text-button { padding: 5px 0; border: 0; color: var(--accent); background: transparent; font-size: 0.75rem; font-weight: 700; }
+.text-button:hover:not(:disabled) { color: var(--accent-dark); text-decoration: underline; }
+.text-button:disabled { color: #c2cad5; cursor: not-allowed; }
+.page-note { margin: 17px 0 0; color: #9ca8b8; font-size: 0.72rem; letter-spacing: 0.08em; text-align: center; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 520px) {
+    .page-shell { padding: 22px 13px; }
+    .todo-card { padding: 30px 20px 22px; border-radius: 17px; }
+    .task-form { flex-direction: column; }
+    .task-form input, .add-button { width: 100%; height: 47px; }
+    .task-item { gap: 8px; padding: 9px; }
+    .action-button { padding: 0 7px; }
+}

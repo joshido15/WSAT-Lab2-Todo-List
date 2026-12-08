@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A dynamic to-do list with add, edit, delete, and task highlighting features.">
+    <title>My To-Do List | Rico</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="page-shell">
+        <section class="todo-card" aria-labelledby="page-title">
+            <header class="card-header">
+                <div class="eyebrow"><span class="eyebrow-dot"></span> PERSONAL PLANNER</div>
+                <h1 id="page-title">My To-Do List<span class="title-period">.</span></h1>
+                <p class="subtitle">Small steps. Real progress.</p>
+            </header>
+
+            <form id="task-form" class="task-form" novalidate>
+                <label class="visually-hidden" for="task-input">Enter a new task</label>
+                <input
+                    id="task-input"
+                    name="task"
+                    type="text"
+                    maxlength="120"
+                    placeholder="What needs to get done?"
+                    autocomplete="off"
+                    aria-describedby="input-hint"
+                >
+                <button class="add-button" type="submit">
+                    <span aria-hidden="true">＋</span> Add Task
+                </button>
+            </form>
+            <p id="input-hint" class="input-hint">Press Enter or click Add Task.</p>
+
+            <div class="list-heading">
+                <h2>Your tasks</h2>
+                <span id="task-count" class="task-count" aria-live="polite">0 tasks</span>
+            </div>
+
+            <ul id="task-list" class="task-list" aria-label="To-do tasks">
+                <li id="empty-state" class="empty-state">
+                    <span class="empty-icon" aria-hidden="true">✳</span>
+                    <strong>No tasks yet</strong>
+                    <span>Add your first task to get started.</span>
+                </li>
+            </ul>
+
+            <footer class="card-footer">
+                <span><span class="footer-mark">●</span> One task at a time.</span>
+                <button id="clear-completed" class="text-button" type="button" disabled>Clear completed</button>
+            </footer>
+        </section>
+        <p class="page-note">WSAT 1 · Final Lab 2</p>
+    </main>
+</body>
+</html>
