@@ -39,7 +39,7 @@ button { cursor: pointer; }
 .todo-card {
     width: min(100%, 590px);
     padding: 42px 44px 26px;
-    border: 1px solid #d5deeb;
+    border: 2px solid #8293ad;
     border-radius: 22px;
     background: var(--surface);
     box-shadow: 0 24px 70px rgba(36, 55, 95, 0.10);
@@ -135,7 +135,7 @@ h1 {
     gap: 12px;
     min-height: 60px;
     padding: 10px 12px;
-    border: 1px solid #dce3ee;
+    border: 1px solid #b8c5d8;
     border-radius: 11px;
     background: white;
     transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
