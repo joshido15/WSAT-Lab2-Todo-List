@@ -39,7 +39,7 @@ button { cursor: pointer; }
 .todo-card {
     width: min(100%, 590px);
     padding: 42px 44px 26px;
-    border: 1px solid rgba(227, 233, 244, 0.9);
+    border: 1px solid #d5deeb;
     border-radius: 22px;
     background: var(--surface);
     box-shadow: 0 24px 70px rgba(36, 55, 95, 0.10);
@@ -135,12 +135,12 @@ h1 {
     gap: 12px;
     min-height: 60px;
     padding: 10px 12px;
-    border: 1px solid var(--line);
+    border: 1px solid #dce3ee;
     border-radius: 11px;
     background: white;
     transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
-.task-item:hover { border-color: #d8e1ff; background: var(--hover); transform: translateY(-1px); }
+.task-item:hover { border-color: #b9c8f4; background: var(--hover); transform: translateY(-1px); }
 .task-check {
     width: 18px;
     height: 18px;
